@@ -5,6 +5,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Luminous Finance - Budget smarter, live better</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style data-purpose="custom-fonts">
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
     body {
@@ -57,6 +58,18 @@
     ::-webkit-scrollbar-track { background: #f1f1f1; }
     ::-webkit-scrollbar-thumb { background: #D4E96A; border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: #BEF264; }
+
+    #hero-canvas, #phone-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #phone-canvas {
+        z-index: 5;
+    }
   </style>
 <script id="tailwind-config">
     tailwind.config = {
@@ -116,11 +129,10 @@
 </div>
 </nav>
 <!-- END: Navigation -->
-<!-- BEGIN: Minimalist Hero -->
-<section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
-<!-- Subtle parallax background elements -->
-<div class="absolute top-20 left-10 w-64 h-64 bg-luminous-lime/10 rounded-full blur-3xl floating"></div>
-<div class="absolute bottom-10 right-10 w-96 h-96 bg-blue-50/50 rounded-full blur-3xl floating-delayed"></div>
+<!-- BEGIN: Hero with 3D Background -->
+<section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white min-h-[90vh] flex items-center">
+<!-- 3D Canvas Background -->
+<canvas id="hero-canvas"></canvas>
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
 <div class="max-w-3xl mx-auto reveal reveal-up">
 <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 leading-tight">
@@ -140,10 +152,52 @@
           </a>
 </div>
 </div>
-<!-- Hero Image -->
 </div>
 </section>
-<!-- END: Minimalist Hero -->
+<!-- END: Hero Section -->
+<!-- BEGIN: Interactive 3D App Showcase (Modified) -->
+<section class="py-20 bg-luminous-black overflow-hidden relative min-h-[800px] flex flex-col justify-center" id="showcase">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+<div class="text-center mb-16 reveal reveal-up">
+<h2 class="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight font-jakarta">
+        Pengalaman Finansial di <span class="text-luminous-lime">Genggaman Anda</span>
+</h2>
+<p class="text-gray-400 text-lg font-light max-w-2xl mx-auto">
+        Didesain khusus untuk mobilitas tinggi. Pantau pengeluaran, atur budget, dan terima notifikasi cerdas langsung dari smartphone Anda.
+      </p>
+</div>
+<!-- Interactive 3D Phone Container -->
+<div class="relative h-[500px] w-full flex justify-center items-center">
+<canvas id="phone-canvas"></canvas>
+<!-- Placeholder for interaction feedback -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center space-x-2 text-white/40 text-xs font-medium uppercase tracking-widest bg-white/5 px-4 py-2 rounded-full backdrop-blur-sm pointer-events-none">
+<svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Gulir untuk memutar</span>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 reveal reveal-up delay-300">
+<div class="text-center">
+<div class="text-luminous-lime text-2xl font-bold mb-1">4.9/5</div>
+<div class="text-gray-500 text-xs uppercase tracking-widest">App Store</div>
+</div>
+<div class="text-center">
+<div class="text-luminous-lime text-2xl font-bold mb-1">1M+</div>
+<div class="text-gray-500 text-xs uppercase tracking-widest">Unduhan</div>
+</div>
+<div class="text-center">
+<div class="text-luminous-lime text-2xl font-bold mb-1">99.9%</div>
+<div class="text-gray-500 text-xs uppercase tracking-widest">Uptime</div>
+</div>
+<div class="text-center">
+<div class="text-luminous-lime text-2xl font-bold mb-1">24/7</div>
+<div class="text-gray-500 text-xs uppercase tracking-widest">Dukungan</div>
+</div>
+</div>
+</div>
+<!-- Decorative glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-luminous-lime/5 blur-[120px] rounded-full pointer-events-none"></div>
+</section>
+<!-- END: Interactive 3D App Showcase -->
 <!-- BEGIN: Deep Dive Features -->
 <section class="py-24 bg-luminous-black text-white overflow-hidden" id="fitur">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -236,6 +290,52 @@
 </div>
 </section>
 <!-- END: Deep Dive Features -->
+<!-- BEGIN: Cara Kerja (How it Works) -->
+<section class="py-24 bg-luminous-black relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-luminous-lime/30 to-transparent"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-20 reveal reveal-up">
+<h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Mulai Dalam 3 Langkah</h2>
+<p class="text-gray-400 text-lg font-light max-w-2xl mx-auto">Kami merancang proses yang semudah mungkin agar Anda bisa fokus pada impian finansial Anda.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Step 1 -->
+<div class="relative group reveal reveal-up">
+<div class="absolute -top-6 -left-6 text-9xl font-bold text-white/5 pointer-events-none group-hover:text-luminous-lime/10 transition-colors duration-500">01</div>
+<div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-10 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2">
+<div class="w-14 h-14 bg-luminous-lime rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-luminous-lime/20">
+<svg class="w-8 h-8 text-luminous-black" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4">Daftar Akun</h3>
+<p class="text-gray-400 font-light leading-relaxed">Cukup gunakan email atau akun Google Anda. Tidak ada biaya pendaftaran, selamanya.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative group reveal reveal-up delay-100">
+<div class="absolute -top-6 -left-6 text-9xl font-bold text-white/5 pointer-events-none group-hover:text-luminous-lime/10 transition-colors duration-500">02</div>
+<div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-10 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2">
+<div class="w-14 h-14 bg-luminous-lime rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-luminous-lime/20">
+<svg class="w-8 h-8 text-luminous-black" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4">Set Budget</h3>
+<p class="text-gray-400 font-light leading-relaxed">Tentukan batas pengeluaran harian atau bulanan sesuai gaya hidup dan tujuan menabung Anda.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative group reveal reveal-up delay-200">
+<div class="absolute -top-6 -left-6 text-9xl font-bold text-white/5 pointer-events-none group-hover:text-luminous-lime/10 transition-colors duration-500">03</div>
+<div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-10 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2">
+<div class="w-14 h-14 bg-luminous-lime rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-luminous-lime/20">
+<svg class="w-8 h-8 text-luminous-black" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4">Pantau &amp; Analisis</h3>
+<p class="text-gray-400 font-light leading-relaxed">Lihat laporan real-time dan biarkan AI kami memberi saran untuk penghematan maksimal.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Cara Kerja -->
 <!-- BEGIN: Performance Metrics -->
 <section class="py-24 bg-white relative" id="performa">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -354,6 +454,150 @@
         navbar.classList.add('h-20');
       }
     });
+
+    // Three.js Interactive Animation for Hero Section
+    function initHero3D() {
+      const canvas = document.querySelector('#hero-canvas');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      // Objects: Dynamic Floating Toruses & Spheres
+      const geometry = new THREE.TorusGeometry(10, 3, 16, 100);
+      const material = new THREE.MeshNormalMaterial({ wireframe: true, opacity: 0.1, transparent: true });
+      const torus = new THREE.Mesh(geometry, material);
+      scene.add(torus);
+
+      const particlesGeometry = new THREE.BufferGeometry();
+      const count = 500;
+      const positions = new Float32Array(count * 3);
+      for(let i=0; i < count * 3; i++) {
+        positions[i] = (Math.random() - 0.5) * 100;
+      }
+      particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particlesMaterial = new THREE.PointsMaterial({ size: 0.1, color: 0xD4E96A });
+      const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+      scene.add(particles);
+
+      camera.position.z = 30;
+
+      let mouseX = 0;
+      let mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) - 0.5;
+        mouseY = (e.clientY / window.innerHeight) - 0.5;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        torus.rotation.x += 0.001;
+        torus.rotation.y += 0.002;
+        
+        particles.rotation.y += 0.0005;
+        
+        // Dynamic response to mouse
+        scene.rotation.y += (mouseX * 0.05 - scene.rotation.y) * 0.05;
+        scene.rotation.x += (mouseY * 0.05 - scene.rotation.x) * 0.05;
+
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      animate();
+    }
+
+    // New Three.js iPhone Mockup Function
+    function initPhone3D() {
+        const canvas = document.querySelector('#phone-canvas');
+        const container = canvas.parentElement;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+
+        // iPhone Geometry (Simplified Mockup)
+        const phoneGroup = new THREE.Group();
+        
+        // Frame
+        const frameGeometry = new THREE.BoxGeometry(4, 8, 0.4);
+        const frameMaterial = new THREE.MeshStandardMaterial({ 
+            color: 0x1a1a1a, 
+            roughness: 0.1, 
+            metalness: 0.8 
+        });
+        const frame = new THREE.Mesh(frameGeometry, frameMaterial);
+        phoneGroup.add(frame);
+
+        // Screen
+        const screenGeometry = new THREE.PlaneGeometry(3.8, 7.8);
+        const screenMaterial = new THREE.MeshStandardMaterial({ 
+            color: 0x000000, 
+            emissive: 0x111111 
+        });
+        const screen = new THREE.Mesh(screenGeometry, screenMaterial);
+        screen.position.z = 0.21;
+        phoneGroup.add(screen);
+
+        // Dynamic Glow behind phone
+        const light = new THREE.PointLight(0xD4E96A, 2, 20);
+        light.position.set(0, 0, -2);
+        phoneGroup.add(light);
+
+        scene.add(phoneGroup);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const spotLight = new THREE.SpotLight(0xffffff, 1);
+        spotLight.position.set(10, 10, 10);
+        scene.add(spotLight);
+
+        camera.position.z = 12;
+
+        let scrollY = 0;
+        window.addEventListener('scroll', () => {
+            scrollY = window.pageYOffset;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Rotation based on scroll
+            const targetRotationY = (scrollY * 0.002);
+            const targetRotationX = Math.sin(scrollY * 0.001) * 0.2;
+            
+            phoneGroup.rotation.y += (targetRotationY - phoneGroup.rotation.y) * 0.05;
+            phoneGroup.rotation.x += (targetRotationX - phoneGroup.rotation.x) * 0.05;
+            
+            // Subtle floating
+            phoneGroup.position.y = Math.sin(Date.now() * 0.001) * 0.2;
+
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        });
+
+        animate();
+    }
+
+    initHero3D();
+    initPhone3D();
 
     // Simple smooth parallax for background elements
     window.addEventListener('scroll', () => {
